@@ -31,6 +31,7 @@ public class TitleFormatChecker extends NodeChecker {
                                                           "ddd",
                                                           "deCODEme",
                                                           "e",
+                                                          "eMudhra",
                                                           "ePRO",
                                                           "etrials",
                                                           "flexcipio",
