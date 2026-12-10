@@ -81,28 +81,6 @@ The following authors are expected but are effectively missing: ▭ first=Reda �
 
 
 
-manage
-
-```
-fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to check data of "https://www.baeldung.com/deeplearning4j"
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:86)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.handleLinkData(LinkCheckRunner.java:339)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.lambda$0(LinkCheckRunner.java:175)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1527)
-Caused by: fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to find author in Baeldung
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.TextParser.extract(TextParser.java:61)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.baeldung.BaeldungLinkContentParser.<init>(BaeldungLinkContentParser.java:75)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.ExtractorBasedLinkContentChecker.checkGlobalData(ExtractorBasedLinkContentChecker.java:57)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:95)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:84)
-	... 5 more
-```
-
-
-
-
 
 
 create a new parser for handling the links of links/javanews.xml
@@ -115,37 +93,6 @@ create a new parser for handling the links of links/javanews.xml
 
 manage
 
-```
- tag = "COMMENT"
- value = "MartinBridson, who is one of the people managing Clay’s Millennium Prizes speaks about the impact od AI on maths, and on the prizes."
- violation = "a COMMENT must not contain US syntax"
- detail = "COMMENT "MartinBridson, who is one of the people managing Clay’s Millennium Prizes speaks about the impact od AI on maths, and on the prizes." contains american word " Prizes " matching regexp "\W\p{L}{2,}ize[sd]?\W", it should be "ise""
-```
-
-
-
-
-
-manage
-
-```
-fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to check data of "https://www.baeldung.com/deeplearning4j"
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:86)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.handleLinkData(LinkCheckRunner.java:339)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.lambda$0(LinkCheckRunner.java:175)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1527)
-Caused by: fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to find author in Baeldung
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.TextParser.extract(TextParser.java:61)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.baeldung.BaeldungLinkContentParser.<init>(BaeldungLinkContentParser.java:75)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.ExtractorBasedLinkContentChecker.checkGlobalData(ExtractorBasedLinkContentChecker.java:57)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:95)
-	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:84)
-	... 5 more
-```
-
-manage
 ```
 fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to check data of "https://www.wired.com/2006/08/refuse-to-be-terrorized/"
 	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:86)

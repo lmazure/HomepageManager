@@ -44,8 +44,8 @@ public class BaeldungLinkContentParser extends LinkDataExtractor {
                          s_sourceName,
                          "date");
     private static final TextParser s_authorParser
-        = new TextParser("<a href=\"https://www.baeldung.com(?:/ops)?/author/[^/]*\" title=\"Posts by [^\"]*\" rel=\"author\">",
-                         "</a>",
+        = new TextParser("<meta name=\"author\" content=\"",
+                         "\"/>",
                          s_sourceName,
                          "author");
     private static final DateTimeFormatter s_formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.US);
