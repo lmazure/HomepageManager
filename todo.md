@@ -68,8 +68,37 @@ methods       53.9%    97.9%
 
 
 
-fix the false positive "prize" detection and the places I wrongly corrected.
+manage
 
+```
+https://huggingface.co/blog/tiiuae/falcon-h1r-7b
+The list of effective authors is not the effective one.
+The following authors are effectively present but are unexpected: ▭ ▭ ▭ ▭ ▭ given=ralami order=western,▭ first=Mohamed middle=El last=Amine Seddik ▭ ▭ order=western
+The following authors are expected but are effectively missing: ▭ first=Reda ▭ last=Alami ▭ ▭ order=western,▭ first=Mohamed ▭ last=El Amine Seddik ▭ ▭ order=western
+```
+
+
+
+
+
+manage
+
+```
+fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to check data of "https://www.baeldung.com/deeplearning4j"
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:86)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.handleLinkData(LinkCheckRunner.java:339)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.lambda$0(LinkCheckRunner.java:175)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1527)
+Caused by: fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to find author in Baeldung
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.TextParser.extract(TextParser.java:61)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.baeldung.BaeldungLinkContentParser.<init>(BaeldungLinkContentParser.java:75)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.ExtractorBasedLinkContentChecker.checkGlobalData(ExtractorBasedLinkContentChecker.java:57)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:95)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:84)
+	... 5 more
+```
 
 
 
