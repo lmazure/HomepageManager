@@ -47,12 +47,12 @@ public class PragmaticEngineerLinkContentParser extends LinkDataExtractor {
     private final Locale _language;
 
     private static final TextParser s_jsonParser
-        = new TextParser("window\\._preloads\\s+=\\s+JSON\\.parse\\(\"",
-                         "\"\\)</script>",
+        = new TextParser("<script type=\"application/json\" id=\"preloads-json\" nonce=\"[^\"]+\">",
+                         "</script>",
                          s_sourceName,
                          "JSON");
     private static final TextParser s_subtitleParser
-        = new TextParser("<div dir=\"auto\" class=\"pencraft pc-reset color-pub-secondary-text-hGQ02T line-height-24-jnGwiv font-pub-headings-FE5byy size-17-JHHggF weight-regular-mUq6Gb reset-IxiVJZ subtitle-HEEcLo\">",
+        = new TextParser("<div class=\".* subtitle-HEEcLo\" dir=\"auto\">",
                          "</div>",
                          s_sourceName,
                          "subtitle");
@@ -62,9 +62,9 @@ public class PragmaticEngineerLinkContentParser extends LinkDataExtractor {
                          s_sourceName,
                          "author in <title>");
     private static final TextParser s_youtubeLinkParser
-        = new TextParser("youtube-nocookie\\.com/embed/",
+        = new TextParser("<a href=\"https://www.youtube.com/watch\\?v=",
                          "[A-Za-z0-9_-]+",
-                         "\\?",
+                         "&amp;t=",
                          s_sourceName,
                          "YouTube link");
 
@@ -85,8 +85,7 @@ public class PragmaticEngineerLinkContentParser extends LinkDataExtractor {
         final String data = sluper.getContent();
 
         try {
-            final String escapedJson = s_jsonParser.extract(data);
-            final String json = JsonHelper.unescape(escapedJson);
+            final String json = s_jsonParser.extract(data);
             final JSONObject payload = new JSONObject(json);
             final JSONObject post = JsonHelper.getAsNode(payload, "post");
 
@@ -115,8 +114,8 @@ public class PragmaticEngineerLinkContentParser extends LinkDataExtractor {
         }
         _authors.add(WellKnownAuthors.GERGELY_OROSZ);
 
-        final Optional<String> youtubeVideoId = s_youtubeLinkParser.extractOptional(data);
-        final Optional<String> youtubeLink = youtubeVideoId.map(s -> "https://www.youtube.com/watch?v=" + s);
+        final Optional<String> youtubeLink = s_youtubeLinkParser.extractOptional(data)
+                                                                .map(s -> "https://www.youtube.com/watch?v=" + s);
         _otherLink = getOtherLinkFromYouTube(youtubeLink);
 
         _creationDate = DateTimeHelper.getMinTemporalAccessor(_publicationDate, _otherLink.map(link -> link.publicationDate().get()));

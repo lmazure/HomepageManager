@@ -45,7 +45,7 @@ public class BritishChecker extends NodeChecker {
             "Arize Phoenix",
             "criticize[sd]?",
             "Nobel Prizes+",
-            "[Pp]rize",
+            "[Pp]rizes?",
             "Vectorize.io"
             );
     private static Pattern s_allowedWordsRegexp;

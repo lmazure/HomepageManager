@@ -30,13 +30,6 @@ import fr.mazure.homepagemanager.utils.xmlparsing.LinkFormat;
 public class GithubBlogLinkContentParser extends LinkDataExtractor {
 
     private static final String s_sourceName = "GitHub blog";
-    private static final AuthorData s_githubStaff = new AuthorData(Optional.empty(),
-                                                                   Optional.of("GitHub"),
-                                                                   Optional.empty(),
-                                                                   Optional.of("Staff"),
-                                                                   Optional.empty(),
-                                                                   Optional.empty(),
-                                                                   AuthorData.NameOrder.WESTERN);
 
     private boolean _dataIsLoaded;
     private String _title;
@@ -45,26 +38,26 @@ public class GithubBlogLinkContentParser extends LinkDataExtractor {
     private Optional<TemporalAccessor> _publicationDate;
 
     private static final TextParser s_jsonParser
-        = new TextParser("<script type=\"application/ld\\+json\" class=\"yoast-schema-graph\">",
+        = new TextParser("<script type=\"application/ld\\+json\">",
                          "</script>",
                          s_sourceName,
                          "JSON");
 
     private static final TextParser s_titleParser
-        = new TextParser("<h1 class=\"h3-mktg lh-condensed mb-3 color-fg-default\">",
+        = new TextParser("<h1 class=\"[^\"]+\">",
                          "</h1>",
                          s_sourceName,
                          "title");
 
     private static final TextParser s_subtitleParser
-        = new TextParser("<div class=\"f4-mktg color-fg-muted\">\\n\\t\\t\\t\\t\\t<p>",
+        = new TextParser("</h1><p class=\"[^\"]+\">",
                          "</p>",
                          s_sourceName,
                          "subtitle");
 
     private static final TextParser s_authorParser
         = new TextParser("<meta name=\"author\" content=\"",
-                         "\" />",
+                         "\">",
                          s_sourceName,
                          "author");
     /**
@@ -131,24 +124,24 @@ public class GithubBlogLinkContentParser extends LinkDataExtractor {
         for (int i = 0; i < post.length(); i++) {
             final JSONObject o = post.getJSONObject(i);
             final String type = o.getString("@type");
-            if (type.equals("WebPage")) {
+            if (type.equals("BlogPosting")) {
                 webPage = o;
                 break;
             }
         }
         if (webPage == null) {
-            throw new ContentParserException("Failed to find \"@WebPage\" JSON object in GitHub Blog page");
+            throw new ContentParserException("Failed to find \"@BlogPosting\" JSON object in GitHub Blog page");
         }
 
         _title = HtmlHelper.cleanContent(s_titleParser.extract(data));
-        _subtitle = Optional.of(HtmlHelper.cleanContent(s_subtitleParser.extract(data)));
-        if (_subtitle.get().endsWith("…")) {
-            // this is not a real subtitle, but, in fact, the beginning of the article
-            _subtitle = Optional.empty();
-           }
-        final String authorString = s_authorParser.extract(data);
-        _authors = LinkContentParserUtils.getAuthors(authorString);
-        _authors.remove(s_githubStaff);
+        _subtitle = s_subtitleParser.extractOptional(data).map(HtmlHelper::cleanContent);
+        _authors = new ArrayList<>();
+        for (final String author: s_authorParser.extractMulti(data)) {
+            if (author.equals("GitHub Staff")) {
+                continue;
+            }
+            _authors.add(LinkContentParserUtils.parseAuthorName(author));
+        }
         final String datePublished  = webPage.getString("datePublished");
         if (datePublished == null) {
             throw new ContentParserException("Failed to find \"datePublished\" JSON object in GitHub Blog page");

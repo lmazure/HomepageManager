@@ -57,19 +57,7 @@ methods       53.9%    97.9%
 
 
 
-
-
-
-
-
-
 ## Must be done in this issue
-
-
-
-
-many Americanishes of abbreven.xml were not detected
-
 
 
 
@@ -78,9 +66,231 @@ many Americanishes of abbreven.xml were not detected
 ## To do for next issue
 
 
+
+
+manage
+
+```
+https://huggingface.co/blog/tiiuae/falcon-h1r-7b
+The list of effective authors is not the effective one.
+The following authors are effectively present but are unexpected: ▭ ▭ ▭ ▭ ▭ given=ralami order=western,▭ first=Mohamed middle=El last=Amine Seddik ▭ ▭ order=western
+The following authors are expected but are effectively missing: ▭ first=Reda ▭ last=Alami ▭ ▭ order=western,▭ first=Mohamed ▭ last=El Amine Seddik ▭ ▭ order=western
+```
+
+
+
+
+
+
+
+create a new parser for handling the links of links/javanews.xml
+
+
+
+
+
+
+
+manage
+
+```
+fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to check data of "https://www.wired.com/2006/08/refuse-to-be-terrorized/"
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:86)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.handleLinkData(LinkCheckRunner.java:339)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.lambda$0(LinkCheckRunner.java:175)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1527)
+Caused by: fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to find JSON in Wired
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.TextParser.extract(TextParser.java:61)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.wired.WiredLinkContentParser.<init>(WiredLinkContentParser.java:62)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.ExtractorBasedLinkContentChecker.checkGlobalData(ExtractorBasedLinkContentChecker.java:57)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:95)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:84)
+	... 5 more
+```
+
+
+
+
+
+
+repair the last unit tests
+- fr.mazure.homepagemanager.data.linkchecker.test.LinkDataExtractorTest.gitLabBlogIsManaged()
+- fr.mazure.homepagemanager.data.linkchecker.linkstatusanalyzer.test.WellKnownRedirectionsTest.redirectionsToItself(String)
+- fr.mazure.homepagemanager.data.linkchecker.dwarkeshpodcast.test.DwarkeshPodcastLinkContentParserTest.testOtherLink(String, String)
+
+
+
+
+
+manage
+
+```
+https://leidendeclaration.ai/
+Title "Mathematics in the age of AI" does not appear in the page
+Subtitle "Public lecture, International Congress of Mathematicians 2026" does not appear in the page
+```
+
+```
+https://www.dwarkesh.com/p/grant-sanderson-2
+Expected link number 2 to be https://www.youtube.com/watch?v=TfyPshgMbug, but got https://www.youtube.com/watch?v=oDyviiN4NVo
+```
+
+```
+https://www.numberphile.com/podcast/sanderson-ai
+The list of effective authors is not the effective one.
+The following authors are effectively present but are unexpected: ▭ first=Grant middle=Sanderson last=From 3Blue1Brown ▭ ▭ order=western
+The following authors are expected but are effectively missing: ▭ first=Grant ▭ last=Sanderson ▭ ▭ order=western
+```
+
+```
+https://www.numberphile.com/podcast/terence-tao-ai
+The list of effective authors is not the effective one.
+The following authors are effectively present but are unexpected: 
+The following authors are expected but are effectively missing: ▭ first=Terence ▭ last=Tao ▭ ▭ order=western
+Expected 1 links (https://www.numberphile.com/podcast/terence-tao-ai), but got 2 links (https://www.numberphile.com/podcast/terence-tao-ai, https://www.youtube.com/watch?v=48Hr3CT5Tpk)
+```
+
+```
+https://www.quantamagazine.org/live-from-icm-2026-what-is-math-for-in-the-age-of-ai-20260903/
+The list of effective authors is not the effective one.
+The following authors are effectively present but are unexpected: ▭ first=Audience ▭ last=Question ▭ ▭ order=western,▭ first=Audience ▭ last=Qa ▭ ▭ order=western
+The following authors are expected but are effectively missing: 
+Expected 1 links (https://www.quantamagazine.org/live-from-icm-2026-what-is-math-for-in-the-age-of-ai-20260903/), but got 2 links (https://www.quantamagazine.org/live-from-icm-2026-what-is-math-for-in-the-age-of-ai-20260903/, https://www.youtube.com/watch?v=IXwrLMtuv4Q)
+```
+
+add support of `https://signalsandthreads.com/`
+
+
+
+
+manage
+
+```
+fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to check data of "https://oxide-and-friends.transistor.fm/episodes/conferences-in-tech"
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:86)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.handleLinkData(LinkCheckRunner.java:339)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.lambda$0(LinkCheckRunner.java:175)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1527)
+Caused by: fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to find creation date in Oxide and Friends
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.TextParser.extract(TextParser.java:61)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.oxideandfriends.OxideAndFriendsLinkContentParser.<init>(OxideAndFriendsLinkContentParser.java:141)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.ExtractorBasedLinkContentChecker.checkGlobalData(ExtractorBasedLinkContentChecker.java:57)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:95)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:84)
+	... 5 more
+
+
+fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to check data of "https://oxide-and-friends.transistor.fm/episodes/conferences-in-tech"
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:86)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.handleLinkData(LinkCheckRunner.java:339)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkCheckRunner.lambda$0(LinkCheckRunner.java:175)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1527)
+Caused by: fr.mazure.homepagemanager.data.linkchecker.ContentParserException: Failed to find creation date in Oxide and Friends
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.TextParser.extract(TextParser.java:61)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.oxideandfriends.OxideAndFriendsLinkContentParser.<init>(OxideAndFriendsLinkContentParser.java:141)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.ExtractorBasedLinkContentChecker.checkGlobalData(ExtractorBasedLinkContentChecker.java:57)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:95)
+	at fr.mazure.homepagemanager/fr.mazure.homepagemanager.data.linkchecker.LinkContentChecker.check(LinkContentChecker.java:84)
+	... 5 more
+```
+
+
+
+
+
+manage
+
+ ```
+ https://www.quantamagazine.org/can-we-program-our-cells-20230308/
+Expected 1 links (https://www.quantamagazine.org/can-we-program-our-cells-20230308/), but got 2 links (https://www.quantamagazine.org/can-we-program-our-cells-20230308/, https://www.youtube.com/watch?v=T_2ZoMNzqHQ)
+ 
+ 
+ https://www.quantamagazine.org/how-could-life-evolve-from-cyanide-20220601/
+Expected 1 links (https://www.quantamagazine.org/how-could-life-evolve-from-cyanide-20220601/), but got 2 links (https://www.quantamagazine.org/how-could-life-evolve-from-cyanide-20220601/, https://www.youtube.com/watch?v=MsvDAGKRO4c)
+ 
+ https://www.quantamagazine.org/how-will-we-know-were-not-alone-20241219/
+Expected 1 links (https://www.quantamagazine.org/how-will-we-know-were-not-alone-20241219/), but got 2 links (https://www.quantamagazine.org/how-will-we-know-were-not-alone-20241219/, https://www.youtube.com/watch?v=z-VFby8rWZE)
+
+https://www.quantamagazine.org/what-is-life-20220615/
+Expected 1 links (https://www.quantamagazine.org/what-is-life-20220615/), but got 2 links (https://www.quantamagazine.org/what-is-life-20220615/, https://www.youtube.com/watch?v=zfVe1-c51Ws)
+
+https://www.quantamagazine.org/why-is-it-so-hard-to-define-a-species-20241024/
+Expected 1 links (https://www.quantamagazine.org/why-is-it-so-hard-to-define-a-species-20241024/), but got 2 links (https://www.quantamagazine.org/why-is-it-so-hard-to-define-a-species-20241024/, https://www.youtube.com/watch?v=zfVe1-c51Ws)
+ ```
+ 
+ 
+
+
+
+manage
+
+```
+ tag = "COMMENT"
+ value = "A presentation of how The Oversized Attribute Storage Technique works and why Timescale claims to do better."
+ violation = "a COMMENT must not contain US syntax"
+ detail = "COMMENT "A presentation of how The Oversized Attribute Storage Technique works and why Timescale claims to do better." contains american word " Oversized " matching regexp "\W\p{L}{2,}ize[sd]?\W", it should be "ise""
+
+ tag = "TITLE"
+ value = "sqlite-utils"
+ violation = "a TITLE must start with an uppercase letter"
+ detail = "TITLE "sqlite-utils" must start with an uppercase"
+
+ tag = "ARTICLE"
+ value = "sqlite-utils 4.0a1 has several (minor) backwards incompatible changeshttps://simonwillison.net/2025/Nov/24/sqlite-utils-40a1/enHTMLSimonWillison20251124The release notes of sqlite-utils 4.0a1."
+ violation = "article not properly sorted according to date"
+ detail = "Creation date of article "https://simonwillison.net/2025/Nov/24/sqlite-utils-40a1/" (2025-11-24) is before creation date (2026-07-07) of previous article "https://simonwillison.net/2026/Jul/7/sqlite-utils-4/""
+```
+
+
+
+fina a way to avoit the kludge
+
+```
+<ITEM><BLIST><TITLE><CODEROUTINE>sqlite-utils</CODEROUTINE></TITLE>
+```
+
+maybe by using a keyword
+
+
+
+find a way to proofread with Claude
+
+
+
+
+
+clean up the structure of aigoogle.xml
+
+
+
+
+
+
+
+add `https://refactoring.fm/podcast` for Lucas Rossi's podcasts
+
+
+
+
+
+
+structure the aiopenai.xml page, at least by having a "models" group
+
+
+
+ 
+
 use https://earendil.com/posts/subscribe/ as a test to differentiate RSS vs. Atom
 
 
+
+many Americanishes of abbreven.xml were not detected
 
 
 
@@ -100,36 +310,6 @@ understand the bad color of
 
 
 
-
-
-
-
-https://www.dwarkesh.com/p/openai-huggingface
-subtitle "The whole OpenAI/Hugging Face story in plain English" should not be present
-
-
-
-
-
-implement quick fix for "is after page date" (set the date to today)
-
-
-
-
-
-
-
-get rid of YouTube RSS feeds (after checking once again that there is no workarounds)
-
-
-
-
-
-add missing comments
-
-
-
-
 manage
 
 ```
@@ -140,19 +320,6 @@ manage
 ```
 
 
-
-
-
-
-manage
-
-```
-https://newsletter.pragmaticengineer.com/p/how-to-work-better-with-product-as
-The list of effective authors is not the effective one.
-The following authors are effectively present but are unexpected: ▭ ▭ ▭ ▭ ▭ given=Product, as an Engineer with Ebi Atawodi
-The following authors are expected but are effectively missing: ▭ first=Ebi ▭ last=Atawodi ▭ ▭
-Expected 2 links (https://newsletter.pragmaticengineer.com/p/how-to-work-better-with-product-as, https://www.youtube.com/watch?v=f4AGAeVe2Jw), but got 1 links (https://newsletter.pragmaticengineer.com/p/how-to-work-better-with-product-as)
-```
 
 
 
@@ -270,18 +437,6 @@ reindex the first articles of https://martinfowler.com/articles/exploring-gen-ai
 
 
 
-still some problems with (easy to reproduce on links/maths.xml)
-
-```
-URL = https://www.youtube.com/feeds/videos.xml?channel_id=UC_aOteuWIY8ITg7DQQspG1g
-Effective HTTP code = 404 Not Found
-Redirection matcher = direct failure
-Redirection matcher expected statuses = DEAD
-```
-
-
-
-
 
 
 
@@ -364,20 +519,6 @@ The expected date 2026-07-03 is not equal to the effective date 2026-07-02
 
 
 
-
-manage refactoring.fm
-
-
-
-
-
-
-
-
-
-
-
-
 detect sentence should start with a capital letter
 
 
@@ -446,12 +587,6 @@ but IBM is currently down…
 
 
 
-the text of the <CODESAMPLE language="bash"> is grey instead of black
-
-
-
-
-
 
 understand why the fixes add a ^M at the end of the line
 
@@ -468,20 +603,6 @@ Manage Martin Fowler dates on links/design.xml
 
 
 
-
-
-
-Dwarkesh subtitles should be managed  
-e.g., https://www.dwarkesh.com/p/elon-musk
-
-
-
-
-
-
-
- 
- 
 
 
 
@@ -566,7 +687,7 @@ the articles of fr.mazure.homepagemanager.data.linkchecker.ibm.test.IbmLinkConte
 
 
 
-→ write a skill to vaciliate the generation of parsers?
+→ write a skill to facilitate the generation of parsers?
 
 
 
@@ -778,9 +899,10 @@ idem pour https://developer.ibm.com/articles/j-java-streams-1-brian-goetz/
 
 
 manage  
+```
 https://www.youtube.com/watch?v=EvknN89JoWo  
 expected duration PT22M34S is not in the real duration interval [PT596H31M23S,PT-596H-31M-22S]
-
+```
 
 
 

@@ -49,15 +49,25 @@ public class DwarkeshPodcastLinkContentParser extends LinkDataExtractor {
     private final Locale _language;
 
     private static final TextParser s_jsonParser
-        = new TextParser("window\\._preloads\\s+=\\s+JSON\\.parse\\(\"",
-                         "\"\\)</script>",
+        = new TextParser("<script type=\"application/json\" id=\"preloads-json\" nonce=\"[^\"]+\">",
+                         "</script>",
                          s_sourceName,
                          "JSON");
-    private static final TextParser s_subtitleParser
-        = new TextParser("<div dir=\"auto\" class=\"pencraft pc-reset color-pub-secondary-text-hGQ02T line-height-24-jnGwiv font-pub-headings-FE5byy size-17-JHHggF weight-regular-mUq6Gb reset-IxiVJZ subtitle-HEEcLo\">",
+    private static final TextParser s_subtitleParser1
+        = new TextParser("<div class=\".*subtitle-HEEcLo\" dir=\"auto\">",
                          "</div>",
                          s_sourceName,
                          "subtitle");
+    private static final TextParser s_subtitleParser2
+        = new TextParser("<h3 class=\"subtitle subtitle-HEEcLo\" dir=\"auto\">",
+                         "</h3>",
+                         s_sourceName,
+                         "subtitle");
+    private static final TextParser s_youtubeLinkParser
+        = new TextParser("<iframe src=\"https://www.youtube-nocookie.com/embed/",
+                         "\\?rel=0",
+                         s_sourceName,
+                         "embedded video");
 
     private static final Pattern s_extractGuest = Pattern.compile("^(.+?)\\s+[\u2013\u2014]\\s+.+$");
 
@@ -76,8 +86,7 @@ public class DwarkeshPodcastLinkContentParser extends LinkDataExtractor {
         final String data = sluper.getContent();
 
         try {
-            final String escapedJson = s_jsonParser.extract(data);
-            final String json = JsonHelper.unescape(escapedJson);
+            final String json = s_jsonParser.extract(data);
             final JSONObject payload = new JSONObject(json);
             final JSONObject post = JsonHelper.getAsNode(payload, "post");
 
@@ -96,8 +105,14 @@ public class DwarkeshPodcastLinkContentParser extends LinkDataExtractor {
             throw new ContentParserException("Unexpected JSON", e);
         }
 
-        _subtitle = s_subtitleParser.extractOptional(data)
-                                    .map(HtmlHelper::cleanContent);
+        final Optional<String> subtitle = s_subtitleParser1.extractOptional(data)
+                                                           .map(HtmlHelper::cleanContent);
+        if (subtitle.isPresent()) {
+            _subtitle = subtitle;
+        } else {
+            _subtitle =  s_subtitleParser2.extractOptional(data)
+                                          .map(HtmlHelper::cleanContent);
+        }
 
         _authors = new ArrayList<>();
         final Matcher matcher = s_extractGuest.matcher(_title);
@@ -107,8 +122,13 @@ public class DwarkeshPodcastLinkContentParser extends LinkDataExtractor {
         }
         _authors.add(WellKnownAuthors.DWARKESH_PATEL);
 
-        // we use the fact that Dwarkesh writes the URL in the video description to find this one
-        final Optional<String> youtubeLink = YouTubeHelper.getVideoURL("Dwarkesh Patel", url, getRetriever());
+        // use embedded video if there is one
+        Optional<String> youtubeLink = s_youtubeLinkParser.extractOptional(data)
+                                                          .map(s -> "https://www.youtube.com/watch?v=" + s);
+        if (youtubeLink.isEmpty()) {
+            // we use the fact that Dwarkesh writes the URL in the video description to find this one
+            youtubeLink = YouTubeHelper.getVideoURL("Dwarkesh Patel", url, getRetriever());
+        }
         _otherLink = getOtherLinkFromYouTube(youtubeLink);
 
         _creationDate = DateTimeHelper.getMinTemporalAccessor(_publicationDate, _otherLink.map(link -> link.publicationDate().get()));
@@ -174,7 +194,8 @@ public class DwarkeshPodcastLinkContentParser extends LinkDataExtractor {
 
     private List<ExtractedLinkData> initializeLinks() {
         final ExtractedLinkData linkData = new ExtractedLinkData(_title,
-                                                                 new String[] {},
+                                                                 getSubtitle().isPresent() ? new String[] { getSubtitle().get() }
+                                                                                           : new String[] {},
                                                                  getUrl(),
                                                                  Optional.empty(),
                                                                  Optional.empty(),

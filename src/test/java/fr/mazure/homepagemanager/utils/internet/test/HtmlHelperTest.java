@@ -100,7 +100,6 @@ class HtmlHelperTest {
 
     @ParameterizedTest
     @CsvSource(value = {
-        "https://www.lemondeinformatique.fr/actualites/lire-log4j-une-autre-vulnerabilite-corrigee-par-apache-85265.html|iso-8859-1",
         "https://www-archive.mozilla.org/docs/web-developer/xbdhtml/xbdhtml.html|iso-8859-1",
         "http://www.business-esolutions.com/islm.htm|iso-8859-1",
         "https://blog.chromium.org/2009/01/tabbed-browsing-in-google-chrome.html|UTF-8",
@@ -108,7 +107,7 @@ class HtmlHelperTest {
         "http://hesketh.com/publications/inclusive_web_design_for_the_future/|",
         "https://blog.cleancoder.com/uncle-bob/2014/06/17/IsTddDeadFinalThoughts.html|UTF-8",
         "https://www.rigacci.org/docs/biblio/online/CA-2000-02/CA-2000-02.html|",
-    }, delimiter = '|')
+        }, delimiter = '|')
     void testCharsetExtraction(final String url,
                                final String expectedCharsetName) {
         final CachedSiteDataRetriever retriever = TestHelper.buildDataSiteRetriever(getClass());

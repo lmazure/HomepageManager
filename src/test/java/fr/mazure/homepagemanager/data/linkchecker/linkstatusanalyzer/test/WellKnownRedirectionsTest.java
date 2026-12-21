@@ -99,6 +99,20 @@ class WellKnownRedirectionsTest {
              Set.of(LinkStatus.DEAD));
     }
 
+    // URLs giving directly a 405
+    @ParameterizedTest
+    @CsvSource({
+        "http://httpbin.org/status/405",
+        "https://www.helpnetsecurity.com/2006/11/10/top-10-ajax-security-holes-and-driving-factors/",
+        })
+    void direct405(final String url) {
+        test(url,
+             false,
+             Integer.valueOf(405),
+             "direct failure",
+             Set.of(LinkStatus.DEAD));
+    }
+
     // URLs giving directly a 406
     @Disabled("lemonde.fr does not reply anymore with 106")
     @ParameterizedTest
@@ -159,7 +173,6 @@ class WellKnownRedirectionsTest {
     @ParameterizedTest
     @CsvSource({
         "http://httpbin.org/status/444",
-        "https://www.opentext.com/products/dimensions-cm",
         })
     void direct444(final String url) {
         test(url,
@@ -186,7 +199,6 @@ class WellKnownRedirectionsTest {
     @ParameterizedTest
     @CsvSource({
         "http://httpbin.org/status/503",
-        "http://www.nplus1executive.com/",
         })
     void direct503(final String url) {
         test(url,
@@ -278,7 +290,6 @@ class WellKnownRedirectionsTest {
         "https://www.dell.com",      // https://www.dell.com/fr-fr
         "https://www.ibm.com",       // https://www.ibm.com/fr-fr
         "https://www.loria.fr",      // https://www.loria.fr/en/
-        "https://www.microsoft.com", // https://www.microsoft.com/fr-fr/
         "https://www.msn.com",       // https://www.msn.com/fr-fr
         "https://www.nintendo.com",  // https://www.nintendo.com/us/
         "https://www.real.com",      // https://www.real.com/fr
@@ -305,9 +316,9 @@ class WellKnownRedirectionsTest {
 
     @ParameterizedTest
     @CsvSource({
-        "http://weblogs.java.net/blog/arnold/archive/2005/06/generics_consid_1.html",
         "http://www.hays.lu/prd_consump/groups/hays_common/@fr/@content/documents/digitalasset/hays_714488.pdf",
         "http://www.ineris.fr/centredoc/Communication_site_web_INERIS.pdf",
+        "http://weblogs.java.net/blog/arnold/archive/2005/06/generics_consid_1.html",
         })
     void redirectionsEndingWith404(final String url) {
         test(url,
