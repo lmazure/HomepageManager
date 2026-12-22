@@ -67,6 +67,71 @@ methods       53.9%    97.9%
 
 
 
+manage
+
+```
+ tag = "COMMENT"
+ value = "A description how to to change your ssh key on gitlab.com in order to use a ssh-mldsa44-ed25519 one."
+ violation = "space is missing after punctuation"
+ detail = ""A description how to to change your ssh key on gitlab.com in order to use a ssh-mldsa44-ed25519 one." is missing a space after punctuation"
+```
+
+
+
+
+
+
+manage
+
+```
+Title = "Wikipedia"
+URL = https://en.wikipedia.org/wiki/Arithmetic_logic_unit
+Expected status = OK
+Effective error = "Failed to get input stream: java.io.IOException: Server returned HTTP response code: 429 for URL: https://en.wikipedia.org/wiki/Arithmetic_logic_unit"
+Effective HTTP code = 429 Too Many Requests (RFC 6585)
+Redirection matcher = direct failure
+Redirection matcher expected statuses = DEAD
+Look for article = https://www.google.com/search?q=%22Wikipedia%22
+```
+
+
+
+
+manage
+
+```
+https://www.thoughtworks.com/insights/blog/generative-ai/three-things-GenAI-will-not-change-about-software-delivery
+The list of effective authors is not the effective one.
+The following authors are effectively present but are unexpected:
+The following authors are expected but are effectively missing: ▭ first=Birgitta ▭ last=Böckeler ▭ ▭ order=western
+```
+
+
+manage
+
+```
+https://www.thoughtworks.com/insights/blog/technology-strategy/macro-trends-tech-industry-november-2026
+The list of effective authors is not the effective one.
+The following authors are effectively present but are unexpected: ▭ first=Chris ▭ last=Ford ▭ ▭ order=western
+The following authors are expected but are effectively missing: ▭ first=Christ ▭ last=Ford ▭ ▭ order=western
+```
+
+
+
+
+
+manage
+
+```
+https://www.radiofrance.fr/franceinter/podcasts/affaires-sensibles/affaires-sensibles-du-mercredi-19-novembre-2025-1783774
+The list of effective authors is not the effective one.
+The following authors are effectively present but are unexpected: ▭ first=Franck ▭ last=Cognard ▭ ▭ order=western,▭ first=Romain ▭ last=Weber ▭ ▭ order=western
+The following authors are expected but are effectively missing: ▭ first=Laure ▭ last=Murat ▭ ▭ order=western
+```
+
+
+
+
 
 manage
 
@@ -160,6 +225,9 @@ The following authors are expected but are effectively missing:
 Expected 1 links (https://www.quantamagazine.org/live-from-icm-2026-what-is-math-for-in-the-age-of-ai-20260903/), but got 2 links (https://www.quantamagazine.org/live-from-icm-2026-what-is-math-for-in-the-age-of-ai-20260903/, https://www.youtube.com/watch?v=IXwrLMtuv4Q)
 ```
 
+
+
+
 add support of `https://signalsandthreads.com/`
 
 
@@ -249,7 +317,7 @@ manage
 
 
 
-fina a way to avoit the kludge
+fin a a way to avoid the kludge
 
 ```
 <ITEM><BLIST><TITLE><CODEROUTINE>sqlite-utils</CODEROUTINE></TITLE>

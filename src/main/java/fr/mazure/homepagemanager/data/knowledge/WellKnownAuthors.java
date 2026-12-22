@@ -56,6 +56,7 @@ public class WellKnownAuthors {
     @SuppressWarnings("javadoc") public static final AuthorData STEPHANE_ROBERT =      WellKnownAuthors.buildAuthor("Stéphane", "Robert");
     @SuppressWarnings("javadoc") public static final AuthorData STEVEN_STROGATZ =      WellKnownAuthors.buildAuthor("Steven", "Strogatz");
     @SuppressWarnings("javadoc") public static final AuthorData TONY_PADILLA =         WellKnownAuthors.buildAuthor("Tony", "Padilla");
+    @SuppressWarnings("javadoc") public static final AuthorData YARON_MINSKY =         WellKnownAuthors.buildAuthor("Yaron", "Minsky");
     @SuppressWarnings("javadoc") public static final AuthorData YONG_MOOK_KIM =        WellKnownAuthors.buildEasternAuthor("Mook Kim", "Yong");
 
     /**

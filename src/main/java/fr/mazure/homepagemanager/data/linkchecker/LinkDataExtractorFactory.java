@@ -25,6 +25,7 @@ import fr.mazure.homepagemanager.data.linkchecker.oxideandfriends.OxideAndFriend
 import fr.mazure.homepagemanager.data.linkchecker.pragmaticengineer.PragmaticEngineerLinkContentParser;
 import fr.mazure.homepagemanager.data.linkchecker.quantamagazine.QuantaMagazineLinkContentParser;
 import fr.mazure.homepagemanager.data.linkchecker.radiofrance.RadioFranceLinkContentParser;
+import fr.mazure.homepagemanager.data.linkchecker.signalsandthreads.SignalsAndThreadsLinkContentParser;
 import fr.mazure.homepagemanager.data.linkchecker.simonwillison.SimonWillisonLinkContentParser;
 import fr.mazure.homepagemanager.data.linkchecker.simonwillisontil.SimonWillisonTilLinkContentParser;
 import fr.mazure.homepagemanager.data.linkchecker.spectrum.SpectrumLinkContentParser;
@@ -66,6 +67,7 @@ public class LinkDataExtractorFactory {
                 OxideAndFriendsLinkContentParser.class,
                 QuantaMagazineLinkContentParser.class,
                 RadioFranceLinkContentParser.class,
+                SignalsAndThreadsLinkContentParser.class,
                 SimonWillisonLinkContentParser.class,
                 SimonWillisonTilLinkContentParser.class,
                 SpectrumLinkContentParser.class,

@@ -421,6 +421,26 @@ class LinkDataExtractorTest {
     }
 
     @Test
+    void signalsAndThreadsIsManaged() throws ContentParserException {
+        final String url = "https://signalsandthreads.com/learning-goals-and-the-goals-of-learning-teaching-in-the-age-of-ai/";
+        final String expectedXml = """
+                <ARTICLE><X><T>Learning Goals and the Goals of Learning: Teaching in the Age of AI</T>\
+                <A>https://signalsandthreads.com/learning-goals-and-the-goals-of-learning-teaching-in-the-age-of-ai/</A>\
+                <L>en</L><F>MP3</F><DURATION><HOUR>1</HOUR><MINUTE>36</MINUTE><SECOND>37</SECOND></DURATION></X>\
+                <X><T>Teaching in the Age of AI: Learning Goals and the Goals of Learning</T>\
+                <A>https://www.youtube.com/watch?v=qN6OM1IzjIE</A>\
+                <L>en</L><F>MP4</F><DURATION><HOUR>1</HOUR><MINUTE>36</MINUTE><SECOND>38</SECOND></DURATION></X>\
+                <AUTHOR><FIRSTNAME>Aaron</FIRSTNAME><LASTNAME>Bauer</LASTNAME></AUTHOR>\
+                <AUTHOR><FIRSTNAME>Yaron</FIRSTNAME><LASTNAME>Minsky</LASTNAME></AUTHOR>\
+                <DATE><YEAR>2026</YEAR><MONTH>9</MONTH><DAY>23</DAY></DATE>\
+                <COMMENT>XXXXX</COMMENT></ARTICLE>""";
+        final LinkDataExtractor extractor = getExtractor(url);
+        Assertions.assertEquals(expectedXml, generateSureXml(extractor));
+        Assertions.assertTrue(extractor.getProbableAuthors().isEmpty());
+        Assertions.assertTrue(extractor.getPossibleAuthors().isEmpty());
+    }
+
+    @Test
     void SimonWillisonIsManaged() throws ContentParserException {
         final String url = "https://simonwillison.net/2024/Mar/8/gpt-4-barrier/";
         final String expectedXml = """

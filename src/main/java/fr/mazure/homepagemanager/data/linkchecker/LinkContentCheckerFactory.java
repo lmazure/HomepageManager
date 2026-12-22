@@ -28,6 +28,7 @@ import fr.mazure.homepagemanager.data.linkchecker.oxideandfriends.OxideAndFriend
 import fr.mazure.homepagemanager.data.linkchecker.pragmaticengineer.PragmaticEngineerLinkContentChecker;
 import fr.mazure.homepagemanager.data.linkchecker.quantamagazine.QuantaMagazineLinkContentChecker;
 import fr.mazure.homepagemanager.data.linkchecker.radiofrance.RadioFranceLinkContentChecker;
+import fr.mazure.homepagemanager.data.linkchecker.signalsandthreads.SignalsAndThreadsLinkContentChecker;
 import fr.mazure.homepagemanager.data.linkchecker.simonwillison.SimonWillisonLinkContentChecker;
 import fr.mazure.homepagemanager.data.linkchecker.simonwillisontil.SimonWillisonTilLinkContentChecker;
 import fr.mazure.homepagemanager.data.linkchecker.spectrum.SpectrumLinkContentChecker;
@@ -73,6 +74,7 @@ public class LinkContentCheckerFactory {
                 PragmaticEngineerLinkContentChecker.class,
                 QuantaMagazineLinkContentChecker.class,
                 RadioFranceLinkContentChecker.class,
+                SignalsAndThreadsLinkContentChecker.class,
                 SimonWillisonLinkContentChecker.class,
                 SimonWillisonTilLinkContentChecker.class,
                 SpectrumLinkContentChecker.class,
