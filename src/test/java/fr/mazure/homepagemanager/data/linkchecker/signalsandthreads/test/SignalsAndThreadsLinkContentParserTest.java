@@ -197,6 +197,10 @@ class SignalsAndThreadsLinkContentParserTest extends LinkDataExtractorTestBase {
     @ParameterizedTest
     @CsvSource(value = {
         "https://signalsandthreads.com/learning-goals-and-the-goals-of-learning-teaching-in-the-age-of-ai/|https://www.youtube.com/watch?v=qN6OM1IzjIE",
+        "https://signalsandthreads.com/language-design/|https://www.youtube.com/watch?v=t7eNBh-zrOQ",
+        "https://signalsandthreads.com/what-is-an-operating-system/|https://www.youtube.com/watch?v=QQKD3ul0R0U",
+        "https://signalsandthreads.com/an-inside-look-at-jane-streets-tech-internship/|https://www.youtube.com/watch?v=V06-rpAllKg",
+        "https://signalsandthreads.com/finding-signal-in-the-noise/|https://www.youtube.com/watch?v=g7dUgMneyEI",
         }, delimiter = '|')
     void testOtherLink(final String url,
                        final String expectedOtherLink) {
@@ -206,7 +210,7 @@ class SignalsAndThreadsLinkContentParserTest extends LinkDataExtractorTestBase {
     @SuppressWarnings("static-method")
     @ParameterizedTest
     @CsvSource(value = {
-        "https://signalsandthreads.com/finding-signal-in-the-noise/",
+        "https://signalsandthreads.com/introducing-signals-&-threads/",
         }, delimiter = '|')
     void testNoOtherLink(final String url) {
         checkNoOtherLink(SignalsAndThreadsLinkContentParser.class, url);

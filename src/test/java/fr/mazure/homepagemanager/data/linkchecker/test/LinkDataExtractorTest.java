@@ -441,6 +441,26 @@ class LinkDataExtractorTest {
     }
 
     @Test
+    void signalsAndThreadsWithoutEmbeddedVideoIsManaged() throws ContentParserException {
+        final String url = "https://signalsandthreads.com/language-design/";
+        final String expectedXml = """
+                <ARTICLE><X><T>Language Design</T>\
+                <A>https://signalsandthreads.com/language-design/</A>\
+                <L>en</L><F>MP3</F><DURATION><HOUR>1</HOUR><MINUTE>7</MINUTE><SECOND>59</SECOND></DURATION></X>\
+                <X><T>Language Design with Leo White</T>\
+                <A>https://www.youtube.com/watch?v=t7eNBh-zrOQ</A>\
+                <L>en</L><F>MP4</F><DURATION><HOUR>1</HOUR><MINUTE>8</MINUTE><SECOND>0</SECOND></DURATION></X>\
+                <AUTHOR><FIRSTNAME>Leo</FIRSTNAME><LASTNAME>White</LASTNAME></AUTHOR>\
+                <AUTHOR><FIRSTNAME>Yaron</FIRSTNAME><LASTNAME>Minsky</LASTNAME></AUTHOR>\
+                <DATE><YEAR>2020</YEAR><MONTH>10</MONTH><DAY>21</DAY></DATE>\
+                <COMMENT>XXXXX</COMMENT></ARTICLE>""";
+        final LinkDataExtractor extractor = getExtractor(url);
+        Assertions.assertEquals(expectedXml, generateSureXml(extractor));
+        Assertions.assertTrue(extractor.getProbableAuthors().isEmpty());
+        Assertions.assertTrue(extractor.getPossibleAuthors().isEmpty());
+    }
+
+    @Test
     void SimonWillisonIsManaged() throws ContentParserException {
         final String url = "https://simonwillison.net/2024/Mar/8/gpt-4-barrier/";
         final String expectedXml = """

@@ -36,6 +36,7 @@ import fr.mazure.homepagemanager.data.linkchecker.TextParser;
 import fr.mazure.homepagemanager.utils.DateTimeHelper;
 import fr.mazure.homepagemanager.utils.internet.HtmlHelper;
 import fr.mazure.homepagemanager.utils.internet.UrlHelper;
+import fr.mazure.homepagemanager.utils.internet.YouTubeHelper;
 import fr.mazure.homepagemanager.utils.xmlparsing.AuthorData;
 import fr.mazure.homepagemanager.utils.xmlparsing.LinkFormat;
 
@@ -101,7 +102,8 @@ public class SignalsAndThreadsLinkContentParser extends LinkDataExtractor {
                                                     month,
                                                     Integer.parseInt(matcher.group(3))));
 
-        _authors = new ArrayList<>(LinkContentParserUtils.getAuthors(HtmlHelper.cleanContent(s_guestsParser.extract(data))));
+        final String guests = HtmlHelper.cleanContent(s_guestsParser.extract(data));
+        _authors = new ArrayList<>(LinkContentParserUtils.getAuthors(guests));
         final int ronIndex = _authors.indexOf(WellKnownAuthors.buildAuthor("Ron", "Minsky"));
         if (ronIndex >= 0) {
             // remove Ron Minsky, so to replace it with Yaron Minsky
@@ -114,9 +116,20 @@ public class SignalsAndThreadsLinkContentParser extends LinkDataExtractor {
         final SiteSlurper rssSlurper = new SiteSlurper(getRetriever(), s_rssFeedUrl);
         _duration = Optional.of(extractDuration(rssSlurper.getContent(), episodeNumber, _title));
 
-        final Optional<String> youtubeVideoId = s_youtubeLinkParser.extractOptional(data);
-        final Optional<String> youtubeLink = youtubeVideoId.map(s -> "https://www.youtube.com/watch?v=" + s);
-        _otherLink = getOtherLinkFromYouTube(youtubeLink);
+        final Optional<String> embeddedVideoId = s_youtubeLinkParser.extractOptional(data);
+        Optional<String> youtubeLink = embeddedVideoId.map(s -> "https://www.youtube.com/watch?v=" + s);
+        if (youtubeLink.isEmpty()) {
+            // the video is not embedded in older episodes, search for it on YouTube
+            youtubeLink = YouTubeHelper.getVideoURL("Jane Street", _title + " with " + guests, getRetriever());
+        }
+        Optional<ExtractedLinkData> otherLink = getOtherLinkFromYouTube(youtubeLink);
+        if (embeddedVideoId.isEmpty() &&
+            otherLink.isPresent() &&
+            !videoTitleMatches(otherLink.get().title(), _title)) {
+            // the search returned an unrelated video
+            otherLink = Optional.empty();
+        }
+        _otherLink = otherLink;
 
         _creationDate = DateTimeHelper.getMinTemporalAccessor(_publicationDate, _otherLink.map(link -> link.publicationDate().get()));
 
@@ -241,9 +254,15 @@ public class SignalsAndThreadsLinkContentParser extends LinkDataExtractor {
 
     private static String normalizeTitle(final String title) {
         return title.replace("&", "and")
+                    .replaceAll("’", "'")
                     .replaceAll("\\s+", " ")
                     .trim()
                     .toLowerCase(Locale.ENGLISH);
+    }
+
+    private static boolean videoTitleMatches(final String videoTitle,
+                                             final String episodeTitle) {
+        return normalizeTitle(videoTitle).contains(normalizeTitle(episodeTitle));
     }
 
     private static String getChildText(final Element element,
