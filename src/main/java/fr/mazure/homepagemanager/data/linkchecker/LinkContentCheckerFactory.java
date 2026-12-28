@@ -19,6 +19,8 @@ import fr.mazure.homepagemanager.data.linkchecker.gitbutlerblog.GitButlerBlogLin
 import fr.mazure.homepagemanager.data.linkchecker.gitlabblog.GitlabBlogLinkContentChecker;
 import fr.mazure.homepagemanager.data.linkchecker.huggingface.HuggingFaceLinkContentChecker;
 import fr.mazure.homepagemanager.data.linkchecker.ibm.IbmLinkContentChecker;
+import fr.mazure.homepagemanager.data.linkchecker.insidejavanewscast.InsideJavaNewscastLinkContentChecker;
+import fr.mazure.homepagemanager.data.linkchecker.insidejavapodcast.InsideJavaPodcastLinkContentChecker;
 import fr.mazure.homepagemanager.data.linkchecker.lexfridman.LexFridmanLinkContentChecker;
 import fr.mazure.homepagemanager.data.linkchecker.martinfowler.MartinFowlerLinkContentChecker;
 import fr.mazure.homepagemanager.data.linkchecker.medium.MediumLinkContentChecker;
@@ -65,6 +67,8 @@ public class LinkContentCheckerFactory {
                 GitlabBlogLinkContentChecker.class,
                 HuggingFaceLinkContentChecker.class,
                 IbmLinkContentChecker.class,
+                InsideJavaNewscastLinkContentChecker.class,
+                InsideJavaPodcastLinkContentChecker.class,
                 LexFridmanLinkContentChecker.class,
                 MartinFowlerLinkContentChecker.class,
                 MediumLinkContentChecker.class,

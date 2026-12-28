@@ -16,6 +16,8 @@ import fr.mazure.homepagemanager.data.linkchecker.githubblog.GithubBlogLinkConte
 import fr.mazure.homepagemanager.data.linkchecker.gitbutlerblog.GitButlerBlogLinkContentParser;
 import fr.mazure.homepagemanager.data.linkchecker.gitlabblog.GitlabBlogLinkContentParser;
 import fr.mazure.homepagemanager.data.linkchecker.huggingface.HuggingFaceLinkContentParser;
+import fr.mazure.homepagemanager.data.linkchecker.insidejavanewscast.InsideJavaNewscastLinkContentParser;
+import fr.mazure.homepagemanager.data.linkchecker.insidejavapodcast.InsideJavaPodcastLinkContentParser;
 import fr.mazure.homepagemanager.data.linkchecker.lexfridman.LexFridmanLinkContentParser;
 import fr.mazure.homepagemanager.data.linkchecker.martinfowler.MartinFowlerLinkContentParser;
 import fr.mazure.homepagemanager.data.linkchecker.medium.MediumLinkContentParser;
@@ -58,6 +60,8 @@ public class LinkDataExtractorFactory {
                 GitButlerBlogLinkContentParser.class,
                 GitlabBlogLinkContentParser.class,
                 HuggingFaceLinkContentParser.class,
+                InsideJavaNewscastLinkContentParser.class,
+                InsideJavaPodcastLinkContentParser.class,
                 LexFridmanLinkContentParser.class,
                 MartinFowlerLinkContentParser.class,
                 NumberphileLinkContentParser.class,

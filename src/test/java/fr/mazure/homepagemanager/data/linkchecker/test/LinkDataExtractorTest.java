@@ -154,6 +154,65 @@ class LinkDataExtractorTest {
     }
 
     @Test
+    void insideJavaNewscastIsManaged() throws ContentParserException {
+        final String url = "https://inside.java/newscast/118/";
+        final String expectedXml = """
+                <ARTICLE><X><T>Everything Great in JDK 28 - Inside Java Newscast #118</T>\
+                <A>https://inside.java/newscast/118/</A>\
+                <L>en</L><F>HTML</F></X>\
+                <X><T>Everything Great in JDK 28 - Inside Java Newscast #118</T>\
+                <A>https://www.youtube.com/watch?v=hrvxsCMveNM</A>\
+                <L>en</L><F>MP4</F><DURATION><MINUTE>14</MINUTE><SECOND>24</SECOND></DURATION></X>\
+                <AUTHOR><FIRSTNAME>Nicolai</FIRSTNAME><LASTNAME>Parlog</LASTNAME></AUTHOR>\
+                <DATE><YEAR>2026</YEAR><MONTH>12</MONTH><DAY>5</DAY></DATE>\
+                <COMMENT>XXXXX</COMMENT></ARTICLE>""";
+        final LinkDataExtractor extractor = getExtractor(url);
+        Assertions.assertEquals(expectedXml, generateSureXml(extractor));
+        Assertions.assertTrue(extractor.getProbableAuthors().isEmpty());
+        Assertions.assertTrue(extractor.getPossibleAuthors().isEmpty());
+    }
+
+    @Test
+    void insideJavaPodcastIsManaged() throws ContentParserException {
+        final String url = "https://inside.java/podcast/78/";
+        final String expectedXml = """
+                <ARTICLE><X><T>Episode 78 “AI Transformation Strategies” [I/O]</T>\
+                <A>https://inside.java/podcast/78/</A>\
+                <L>en</L><F>MP3</F><DURATION><MINUTE>18</MINUTE><SECOND>32</SECOND></DURATION></X>\
+                <X><T>AI Transformation Strategies [I/O] Inside Java Podcast 78</T>\
+                <A>https://www.youtube.com/watch?v=RjRzUpIcpAc</A>\
+                <L>en</L><F>MP4</F><DURATION><MINUTE>18</MINUTE><SECOND>32</SECOND></DURATION></X>\
+                <AUTHOR><FIRSTNAME>Albert</FIRSTNAME><LASTNAME>Attard</LASTNAME></AUTHOR>\
+                <AUTHOR><FIRSTNAME>Lize</FIRSTNAME><LASTNAME>Raes</LASTNAME></AUTHOR>\
+                <DATE><YEAR>2026</YEAR><MONTH>12</MONTH><DAY>17</DAY></DATE>\
+                <COMMENT>XXXXX</COMMENT></ARTICLE>""";
+        final LinkDataExtractor extractor = getExtractor(url);
+        Assertions.assertEquals(expectedXml, generateSureXml(extractor));
+        Assertions.assertTrue(extractor.getProbableAuthors().isEmpty());
+        Assertions.assertTrue(extractor.getPossibleAuthors().isEmpty());
+    }
+
+    @Test
+    void insideJavaPodcastOldFormatIsManaged() throws ContentParserException {
+        final String url = "https://inside.java/2026/08/20/podcast-067/";
+        final String expectedXml = """
+                <ARTICLE><X><T>Episode 67 “Keeping Up With the Java Release Train” [I/O]</T>\
+                <A>https://inside.java/podcast/67/</A>\
+                <L>en</L><F>MP3</F><DURATION><MINUTE>34</MINUTE><SECOND>26</SECOND></DURATION></X>\
+                <X><T>Keeping Up with the Java Release Train [I/O] Inside Java Podcast 67</T>\
+                <A>https://www.youtube.com/watch?v=_49LxL6QqlI</A>\
+                <L>en</L><F>MP4</F><DURATION><MINUTE>34</MINUTE><SECOND>26</SECOND></DURATION></X>\
+                <AUTHOR><FIRSTNAME>Danish</FIRSTNAME><LASTNAME>Nawab</LASTNAME></AUTHOR>\
+                <AUTHOR><FIRSTNAME>Billy</FIRSTNAME><LASTNAME>Korando</LASTNAME></AUTHOR>\
+                <DATE><YEAR>2026</YEAR><MONTH>8</MONTH><DAY>20</DAY></DATE>\
+                <COMMENT>XXXXX</COMMENT></ARTICLE>""";
+        final LinkDataExtractor extractor = getExtractor(url);
+        Assertions.assertEquals(expectedXml, generateSureXml(extractor));
+        Assertions.assertTrue(extractor.getProbableAuthors().isEmpty());
+        Assertions.assertTrue(extractor.getPossibleAuthors().isEmpty());
+    }
+
+    @Test
     void lexFridmanIsManaged() throws ContentParserException {
         final String url = "https://lexfridman.com/graham-hancock";
         final String expectedXml = """
